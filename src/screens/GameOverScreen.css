@@ -1,0 +1,204 @@
+/* ============================================
+   BlockMaster - Game Over Screen (Redesigned)
+   ============================================ */
+
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  height: 100dvh;
+  padding: 40px 24px env(safe-area-inset-bottom, 24px);
+  position: relative;
+  overflow: hidden;
+  background: #06060f;
+}
+
+/* ─── Title ─── */
+.go-title-area {
+  margin-bottom: 20px;
+  animation: goFadeIn 0.5s ease;
+}
+
+.go-title {
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-align: center;
+  background: linear-gradient(135deg, #00d4ff, #a78bfa, #ff5ca8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Score Card ─── */
+.go-score-card {
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 16px;
+  animation: goSlideUp 0.5s ease 0.1s both;
+}
+
+.go-score-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 4px;
+}
+
+.go-score-value {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+}
+
+.go-coins-earned {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+/* ─── Stats Row ─── */
+.go-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  animation: goSlideUp 0.5s ease 0.2s both;
+}
+
+.go-stat {
+  text-align: center;
+}
+
+.go-stat-val {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.go-stat-label {
+  font-size: 0.55rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 2px;
+}
+
+.go-stat-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Buttons ─── */
+.go-buttons {
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: goSlideUp 0.5s ease 0.3s both;
+}
+
+.go-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: transform 0.12s;
+}
+
+.go-btn:active {
+  transform: scale(0.97);
+}
+
+/* Ad reward button — golden, prominent */
+.go-btn-ad {
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(249, 115, 22, 0.12));
+  border: 1px solid rgba(250, 204, 21, 0.25);
+}
+
+.go-btn-icon {
+  font-size: 1.6rem;
+}
+
+.go-btn-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.go-btn-main {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.go-btn-sub {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(250, 204, 21, 0.5);
+}
+
+/* Play again — primary gradient */
+.go-btn-play {
+  padding: 16px;
+  background: linear-gradient(135deg, #00d4ff, #a78bfa);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Bottom row */
+.go-bottom-row {
+  display: flex;
+  gap: 10px;
+}
+
+.go-btn-small {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.go-btn-small:active {
+  transform: scale(0.95);
+}
+
+/* ─── Animations ─── */
+@keyframes goFadeIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes goSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

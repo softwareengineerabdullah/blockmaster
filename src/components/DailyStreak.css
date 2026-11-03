@@ -1,0 +1,181 @@
+/* ============================================
+   BlockMaster - Daily Streak Styles
+   ============================================ */
+
+.streak-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.2s ease;
+  padding: 20px;
+}
+
+.streak-popup {
+  width: 100%;
+  max-width: 340px;
+  background: #0a0a18;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 24px 20px;
+  animation: popIn 0.3s cubic-bezier(0.22, 0.68, 0, 1.2);
+}
+
+.streak-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.streak-header h2 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #facc15;
+  margin: 0;
+}
+
+.streak-day-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 4px;
+}
+
+/* ─── Calendar Grid ─── */
+.streak-calendar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.streak-day.past {
+  opacity: 0.5;
+  background: rgba(74, 222, 128, 0.05);
+  border-color: rgba(74, 222, 128, 0.15);
+}
+
+.streak-day.current {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), rgba(249, 115, 22, 0.1));
+  border-color: rgba(250, 204, 21, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.1);
+}
+
+.streak-day.current.claimed {
+  background: rgba(74, 222, 128, 0.08);
+  border-color: rgba(74, 222, 128, 0.2);
+}
+
+.streak-day.future {
+  opacity: 0.35;
+}
+
+.streak-day:nth-child(7) {
+  grid-column: span 2;
+}
+
+.streak-day-num {
+  font-size: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.streak-day-reward {
+  font-size: 1.2rem;
+}
+
+.streak-day-coins {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #facc15;
+}
+
+/* ─── Buttons ─── */
+.streak-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.streak-btn-ad {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(249, 115, 22, 0.12));
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  color: #facc15;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.streak-btn-ad:active { transform: scale(0.97); }
+
+.streak-btn-free {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.streak-reward-show {
+  text-align: center;
+}
+
+.streak-reward-text {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #4ade80;
+  margin-bottom: 12px;
+  animation: popIn 0.4s cubic-bezier(0.22, 0.68, 0, 1.2);
+}
+
+.streak-already {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+.streak-btn-close {
+  margin-top: 12px;
+  padding: 12px 32px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00d4ff, #a78bfa);
+  border: none;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

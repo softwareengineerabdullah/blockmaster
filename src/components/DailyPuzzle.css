@@ -1,0 +1,505 @@
+/* ============================================
+   BlockMaster - Puzzle Mode Styles (Level Map)
+   ============================================ */
+
+/* ─── Page Layout ─── */
+.puzzle-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: linear-gradient(160deg, #0a0a1a 0%, #1a1035 40%, #0d1b2a 100%);
+  overflow: hidden;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.back-btn:active {
+  transform: scale(0.92);
+  background: rgba(255,255,255,0.15);
+}
+
+.page-title {
+  flex: 1;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.level-counter {
+  background: rgba(255,215,0,0.1);
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.level-counter-value {
+  color: #FFD700;
+  font-weight: 700;
+}
+
+.level-counter-total {
+  color: rgba(255,255,255,0.4);
+}
+
+/* ─── World Selector ─── */
+.world-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 20px;
+  flex-shrink: 0;
+}
+
+.world-nav-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.world-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.world-nav-btn:active:not(:disabled) {
+  transform: scale(0.92);
+  background: rgba(255,255,255,0.15);
+}
+
+.world-info {
+  text-align: center;
+  min-width: 160px;
+}
+
+.world-name {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.world-range {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* ─── Level Map ─── */
+.level-map-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 80px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ─── Level Nodes ─── */
+.level-node {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  transition: all 0.25s;
+}
+
+.level-node:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.level-node-num {
+  color: rgba(255,255,255,0.7);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.level-node-check {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  font-size: 10px;
+  color: #4ade80;
+}
+
+.level-node-lock {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* Completed levels */
+.level-node.completed {
+  background: rgba(74, 222, 128, 0.12);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.level-node.completed .level-node-num {
+  color: #4ade80;
+}
+
+/* Current level — pulsing gold */
+.level-node.current {
+  background: rgba(255, 215, 0, 0.15);
+  border-color: rgba(255, 215, 0, 0.6);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2), inset 0 0 10px rgba(255, 215, 0, 0.1);
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+.level-node.current .level-node-num {
+  color: #FFD700;
+  font-size: 18px;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 215, 0, 0.2), inset 0 0 6px rgba(255, 215, 0, 0.1); }
+  50% { box-shadow: 0 0 24px rgba(255, 215, 0, 0.4), inset 0 0 12px rgba(255, 215, 0, 0.15); }
+}
+
+/* Locked levels */
+.level-node.locked {
+  opacity: 0.35;
+  cursor: default;
+  background: rgba(255,255,255,0.02);
+  border-color: rgba(255,255,255,0.06);
+}
+
+.level-node.locked .level-node-num {
+  color: rgba(255,255,255,0.3);
+}
+
+/* ════════════════════════════════════════
+   Puzzle Game Screen
+   ════════════════════════════════════════ */
+
+.puzzle-game {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: linear-gradient(160deg, #0a0a1a 0%, #1a1035 40%, #0d1b2a 100%);
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+}
+
+.puzzle-game-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.puzzle-game-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.puzzle-level-badge {
+  background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+  color: #000;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.puzzle-label {
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.puzzle-progress {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+}
+
+/* ─── Progress Bar ─── */
+.puzzle-progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  margin: 0 16px 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.puzzle-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* ─── Grid Area ─── */
+.puzzle-grid-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  min-height: 0;
+}
+
+/* ─── Block Picker for Puzzle ─── */
+.puzzle-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 16px 24px;
+  flex-shrink: 0;
+}
+
+.puzzle-block-slot {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 60px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: all 0.2s;
+}
+
+.puzzle-block-slot:active {
+  transform: scale(0.95);
+  background: rgba(255,255,255,0.12);
+}
+
+.puzzle-block-slot.empty {
+  opacity: 0.2;
+  cursor: default;
+  border-style: dashed;
+}
+
+.puzzle-block-mini {
+  display: grid;
+  gap: 2px;
+}
+
+.mini-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.mini-cell.filled {
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ─── Drag Ghost ─── */
+.drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+}
+
+.drag-ghost-shape {
+  display: grid;
+  gap: 2px;
+}
+
+.drag-ghost-cell {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+}
+
+.drag-ghost-cell.filled {
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ─── Overlay ─── */
+.puzzle-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: overlay-in 0.3s ease;
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.puzzle-result {
+  background: rgba(20, 20, 40, 0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 32px 28px;
+  text-align: center;
+  max-width: 320px;
+  width: 90%;
+  animation: result-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes result-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.puzzle-result.success {
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.puzzle-result.fail {
+  border-color: rgba(255, 107, 53, 0.3);
+}
+
+.puzzle-result-emoji {
+  font-size: 56px;
+  margin-bottom: 12px;
+}
+
+.puzzle-result-title {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.puzzle-result-sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.puzzle-result-reward {
+  color: #FFD700;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ─── Action Buttons ─── */
+.puzzle-result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.puzzle-action-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+}
+
+.puzzle-action-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.puzzle-action-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-icon {
+  font-size: 20px;
+}
+
+.btn-sub {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* Primary button (next level) */
+.btn.btn-primary {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #000;
+}
+
+.btn.btn-primary:active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+/* Rewarded ad button (continue) */
+.btn.btn-rewarded {
+  background: linear-gradient(135deg, #FFD700, #FF8C00);
+  color: #000;
+}
+
+.btn.btn-rewarded:active {
+  background: linear-gradient(135deg, #FF8C00, #e07600);
+}
+
+/* Secondary button (retry) */
+.btn.btn-secondary {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.btn.btn-secondary:active {
+  background: rgba(255,255,255,0.15);
+}

@@ -1,0 +1,221 @@
+/* ============================================
+   BlockMaster - Main Menu Styles (Redesigned)
+   ============================================ */
+
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  height: 100dvh;
+  padding: 40px 20px env(safe-area-inset-bottom, 24px);
+  position: relative;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #06060f;
+}
+
+.main-menu > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Streak Toast */
+.streak-toast {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: rgba(255, 107, 53, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #facc15;
+  cursor: pointer;
+  z-index: 5;
+  white-space: nowrap;
+  animation: fadeInUp 0.4s ease;
+}
+
+/* Logo */
+.menu-title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.menu-title h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #00d4ff 0%, #a78bfa 50%, #ff5ca8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.menu-title .subtitle {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* Grid Preview */
+.menu-grid-preview {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 4px;
+  width: 120px;
+  height: 120px;
+  margin: 12px 0 16px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.preview-cell {
+  border-radius: 4px;
+  transition: background 0.4s ease;
+}
+
+.preview-cell.empty {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.preview-cell.filled {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Info Bar */
+.menu-info-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.5s ease 0.1s both;
+}
+
+.menu-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 70px;
+}
+
+.info-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.info-value {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.info-value.best { color: #facc15; }
+.info-value.coins { color: #4ade80; font-size: 0.95rem; }
+.info-value.streak { color: #f97316; }
+
+/* Play Button */
+.menu-play-btn {
+  width: 220px;
+  padding: 16px 40px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 18px;
+  animation: fadeInUp 0.6s ease 0.2s both;
+  margin-bottom: 6px;
+}
+
+/* ─── Feature Grid ─── */
+.menu-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 16px;
+  animation: fadeInUp 0.5s ease 0.3s both;
+}
+
+.feature-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  position: relative;
+  font-family: inherit;
+  color: #fff;
+}
+
+.feature-btn:active {
+  transform: scale(0.93);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.feature-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.feature-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.feature-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f43f5e;
+  color: #fff;
+  font-size: 0.5rem;
+  font-weight: 900;
+}
+
+/* Footer */
+.menu-footer {
+  position: absolute;
+  bottom: env(safe-area-inset-bottom, 24px);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 2px;
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

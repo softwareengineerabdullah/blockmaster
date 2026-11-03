@@ -1,0 +1,185 @@
+/* ============================================
+   BlockMaster - Grid Component Styles
+   ============================================ */
+
+.grid-container {
+  position: relative;
+  width: var(--grid-size);
+  height: var(--grid-size);
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(20, 20, 35, 0.95);
+  border: 2px solid rgba(100, 140, 255, 0.15);
+}
+
+.grid-cell {
+  position: relative;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  aspect-ratio: 1;
+  will-change: transform, opacity;
+}
+
+.grid-cell.filled {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Ghost Preview ─── */
+.grid-cell.ghost {
+  opacity: 0.5;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.grid-cell.ghost-invalid {
+  background: rgba(244, 63, 94, 0.2) !important;
+  border-color: rgba(244, 63, 94, 0.4) !important;
+}
+
+/* ─── Clearing Animation ─── */
+.grid-cell.clearing {
+  animation: cell-clear 0.35s ease forwards;
+}
+
+@keyframes cell-clear {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.5; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* ─── Special Cells ─── */
+
+/* Ice cell - unfilled with ice overlay */
+.grid-cell.cell-ice {
+  background: rgba(100, 200, 255, 0.12);
+  border: 1px solid rgba(100, 200, 255, 0.3);
+  position: relative;
+}
+
+.grid-cell.cell-ice::after {
+  content: '❄';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* Ice cell with block on it */
+.grid-cell.cell-ice.filled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(150, 220, 255, 0.15) 3px,
+    rgba(150, 220, 255, 0.15) 4px
+  );
+  opacity: 1;
+}
+
+/* Ice cracked (hp=1) */
+.grid-cell.cell-ice-cracked {
+  background: rgba(100, 200, 255, 0.08);
+  border: 1px dashed rgba(100, 200, 255, 0.25);
+}
+
+.grid-cell.cell-ice-cracked::after {
+  content: '💎';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  opacity: 0.5;
+}
+
+/* Stone cell */
+.grid-cell.cell-stone {
+  background: #2a2a3a !important;
+  border: 1px solid rgba(100, 100, 120, 0.4) !important;
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.05) 0%, transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(0,0,0,0.1) 0%, transparent 60%) !important;
+}
+
+/* ─── Score popup ─── */
+.score-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: 900;
+  color: #facc15;
+  text-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+  pointer-events: none;
+  z-index: 10;
+  animation: score-pop 0.8s ease forwards;
+}
+
+@keyframes score-pop {
+  0% { transform: scale(0.5) translate(-50%, 0); opacity: 0; }
+  50% { transform: scale(1.2) translate(-50%, -10px); opacity: 1; }
+  100% { transform: scale(1) translate(-50%, -30px); opacity: 0; }
+}
+
+/* ─── Line clear flash ─── */
+.line-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 5;
+  animation: lineFlash 0.3s ease forwards;
+}
+
+@keyframes lineFlash {
+  0% { background: rgba(255, 255, 255, 0.25); }
+  100% { background: transparent; }
+}
+
+/* ─── Ice break animation ─── */
+.grid-cell.ice-breaking {
+  animation: iceBreak 0.5s ease forwards;
+}
+
+@keyframes iceBreak {
+  0% { transform: scale(1); filter: brightness(1.5); }
+  50% { transform: scale(1.1); filter: brightness(2); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* ─── Selection active ─── */
+.grid.has-selection {
+  border-color: rgba(100, 180, 255, 0.25);
+}
+
+.grid.has-selection .grid-cell:not(.filled):not(.cell-stone):not(.cell-ice) {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Power-up targeting ─── */
+.grid.powerup-targeting {
+  border-color: rgba(250, 204, 21, 0.3);
+}
+
+.grid.powerup-targeting .grid-cell {
+  cursor: crosshair;
+}

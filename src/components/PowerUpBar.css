@@ -1,0 +1,131 @@
+/* ============================================
+   BlockMaster - Power-Up Bar V2 (Ad-Powered)
+   ============================================ */
+
+.powerup-bar-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+
+/* ─── Power-Up Button ─── */
+.pu-btn-v2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  min-width: 64px;
+}
+
+.pu-btn-v2:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.pu-btn-v2:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Active state */
+.pu-btn-v2.active {
+  border-color: rgba(255, 215, 0, 0.6);
+  background: rgba(255, 215, 0, 0.1);
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.15), inset 0 0 8px rgba(255, 215, 0, 0.05);
+  animation: pu-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pu-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 215, 0, 0.1); }
+  50% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.25); }
+}
+
+/* Loading state */
+.pu-btn-v2.loading {
+  border-color: rgba(255, 255, 255, 0.15);
+  animation: pu-shimmer 1s ease-in-out infinite;
+}
+
+@keyframes pu-shimmer {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+/* ─── Icon Wrapper ─── */
+.pu-icon-wrap {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Count badge (when player has power-ups in inventory) */
+.pu-count-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #000;
+  font-size: 10px;
+  font-weight: 800;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0 3px;
+}
+
+/* Ad badge (when no power-ups — shows play icon) */
+.pu-ad-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  background: linear-gradient(135deg, #FFD700, #FF8C00);
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loading badge */
+.pu-loading-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  font-size: 11px;
+  animation: spin-badge 1s linear infinite;
+}
+
+@keyframes spin-badge {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Name Label ─── */
+.pu-name-v2 {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.pu-btn-v2.active .pu-name-v2 {
+  color: #FFD700;
+}

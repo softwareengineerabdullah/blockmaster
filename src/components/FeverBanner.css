@@ -1,0 +1,65 @@
+/* ============================================
+   BlockMaster - Fever Banner
+   ============================================ */
+
+.fever-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: none;
+  animation: feverFlash 0.6s ease;
+}
+
+.fever-banner {
+  padding: 16px 40px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #ff006e, #ff6b35, #fbbf24);
+  box-shadow: 0 0 60px rgba(255, 0, 110, 0.5), 0 0 120px rgba(255, 107, 53, 0.3);
+  animation: feverPulse 0.6s ease;
+}
+
+.fever-banner h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.fever-banner .fever-sub {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 4px;
+}
+
+/* Fever indicator in game */
+.fever-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(255, 107, 53, 0.2));
+  border: 1px solid rgba(255, 0, 110, 0.4);
+  animation: glow 1.5s ease infinite;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #ff6b35;
+}
+
+@keyframes feverFlash {
+  0% { background: rgba(255, 0, 110, 0.3); }
+  100% { background: transparent; }
+}
+
+@keyframes feverPulse {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}

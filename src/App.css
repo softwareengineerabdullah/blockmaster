@@ -1,0 +1,17 @@
+/* ============================================
+   BlockMaster - App Shell Styles
+   ============================================ */
+
+.app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  animation: fadeIn 0.3s ease;
+}

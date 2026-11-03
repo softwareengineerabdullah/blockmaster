@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BlockMaster</string>
+    <string name="title_activity_main">BlockMaster</string>
+    <string name="package_name">com.tolakstudio.blockmaster</string>
+    <string name="custom_url_scheme">com.tolakstudio.blockmaster</string>
+</resources>
